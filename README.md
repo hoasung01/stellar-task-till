@@ -40,14 +40,38 @@ Built for **Stellar Hacks: Full Orbit** (DoraHacks, Dec 2026).
 ## Status (honest)
 
 - [x] Repository scaffold, policy model, and agent-side policy checks with tests
+      (7/7 policy tests pass)
 - [x] Soroban contract source (`contracts/tasktill`) implementing the policy
-- [ ] Contract built and deployed to Stellar testnet (contract ID will be
-      recorded here once deployed — not yet)
-- [ ] End-to-end x402 payment on testnet with a real transaction hash
+- [x] Contract compiled 2026-12-22 with Stellar CLI 30.0.1 + Rust 1.100.1,
+      `wasm32v1-none` target: `tasktill.wasm` 8,918 bytes, wasm hash
+      `b8610064267ea47062859e5ac3ee3ea34d9f3512f4fe994d9bacf3c4bcec2ec1`,
+      12 exported functions
+- [x] Testnet identities created and funded via friendbot (2026-12-22):
+      owner `GC4ZPCU534EGCIZQ6OEITXEES6JTZKRNT6KJ3YEOZRQDDDK2V75LW75M`,
+      agent `GA422CL7356SNXVYEHVH45VS7VRKESK6FCSAP3ILTVXXJLOD5UOTAQUV`,
+      merchant `GBC6KH5PYR45QNON5M7O4W2KWKXZHBOWI5SZZRC22INQUCJXSEQPWGUM`
+- [x] Contract deployed to Stellar testnet 2026-12-22:
+      contract ID `CBUBNTEUGHMSTB5SIBL55PKZMNRZDXY2KN5JJ2CHKQB4DDPIXJ63X5GS`
+      ([explorer](https://stellar.expert/explorer/testnet/contract/CBUBNTEUGHMSTB5SIBL55PKZMNRZDXY2KN5JJ2CHKQB4DDPIXJ63X5GS)).
+      Demo flow executed on-chain: `init` (per-tx cap 0.5, daily cap 2.0) →
+      `set_allowlist([merchant])` → `create_envelope` id 0 (cap 1.0,
+      expiry +7d, purpose hash of "tasktill-demo: pay for one API data call")
+      → `authorize_envelope_spend(0, merchant, 0.1)` by the agent returned
+      `true` (tx `87dc27aef163c2ee0ab415e18e410887b380c8e6bbd4391238b326d5f930d336`)
+      → `record_receipt` id 0 bound to that authorize tx hash
+      (tx `dd6bfbc69596aa16efcff84fa12513ca1718dde0085ec65ff11465defc5c4e01`).
+      Full hashes in `deploy-testnet-result.json`; reproduce with
+      `node agent/scripts/deploy-testnet.mjs` (Node SDK path — the Stellar
+      CLI HTTP client cannot traverse this build machine's egress proxy,
+      and the wasm-upload rent fee exceeds the uint32 tx fee cap, so the
+      upload goes inside a fee-bump envelope per CAP-0066)
+- [ ] End-to-end x402 payment on testnet with a real settlement transaction
+      hash (the receipt above binds the on-chain authorize tx; x402
+      settlement is not wired yet — not simulated, just not done)
 - [ ] Demo UI / video (optional for this hackathon)
 
-Nothing in this repo has been deployed yet. Amounts in examples are testnet
-only. Never put a secret key in this repo; see `.env.example`.
+Amounts in examples are testnet only. Never put a secret key in this repo;
+see `.env.example`.
 
 ## Repository layout
 
@@ -77,8 +101,8 @@ npm test
 stellar contract build --manifest-path contracts/tasktill/Cargo.toml
 ```
 
-Deployment and testnet payment steps will be documented here with the real
-contract ID and transaction hashes as soon as they exist.
+Deployed on testnet 2026-12-22 — contract ID and transaction hashes are in
+the Status section above and in `deploy-testnet-result.json`.
 
 ## License
 

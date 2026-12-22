@@ -1,7 +1,9 @@
 {
   "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0",
     "@x402/fetch": "^2.30.0",
-    "@x402/stellar": "^2.30.0"
+    "@x402/stellar": "^2.30.0",
+    "stellar-hd-wallet": "^2.0.2"
   },
   "description": "AI agent that pays x402 APIs on Stellar only within an on-chain spending policy",
   "engines": {

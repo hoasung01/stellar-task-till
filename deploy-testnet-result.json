@@ -1,0 +1,18 @@
+{
+  "network": "testnet",
+  "contractId": "CBUBNTEUGHMSTB5SIBL55PKZMNRZDXY2KN5JJ2CHKQB4DDPIXJ63X5GS",
+  "wasmHash": "b8610064267ea47062859e5ac3ee3ea34d9f3512f4fe994d9bacf3c4bcec2ec1",
+  "owner": "GC4ZPCU534EGCIZQ6OEITXEES6JTZKRNT6KJ3YEOZRQDDDK2V75LW75M",
+  "agent": "GA422CL7356SNXVYEHVH45VS7VRKESK6FCSAP3ILTVXXJLOD5UOTAQUV",
+  "merchant": "GBC6KH5PYR45QNON5M7O4W2KWKXZHBOWI5SZZRC22INQUCJXSEQPWGUM",
+  "envelopeId": "0",
+  "receiptId": "0",
+  "txHashes": {
+    "uploadWasm": "7b186c2c77d2b23f619fb2ebfd5c3320228e77219cbb9eb2d4c297028f626295",
+    "createContract": "f54ef1ea47075a9ba2dea03d4e1d26d12e3ce557c2d0da628ec885083df9cf5d",
+    "authorizeEnvelopeSpend": "87dc27aef163c2ee0ab415e18e410887b380c8e6bbd4391238b326d5f930d336",
+    "recordReceipt": "dd6bfbc69596aa16efcff84fa12513ca1718dde0085ec65ff11465defc5c4e01"
+  },
+  "explorer": "https://stellar.expert/explorer/testnet/contract/CBUBNTEUGHMSTB5SIBL55PKZMNRZDXY2KN5JJ2CHKQB4DDPIXJ63X5GS",
+  "deployedAt": "2026-12-22T13:09:53.047Z"
+}
